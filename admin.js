@@ -45,7 +45,20 @@ const action = (name, label, cls = "") =>
 let route;
 function render() {
   if (!sessionStorage.ibiDemo) {
-    app.innerHTML = `<div class="login"><div>${logo}</div><article><h1>Admin girişi</h1><p>Demo rejimi · Sınaq hesabı hazırdır. Real şifrə daxil etmə.</p><form>${field("user", "İstifadəçi adı", "demo")}${field("pass", "Şifrə", "demo", "password")}<button class="primary">Daxil ol →</button><p role="alert"></p></form><a href="./">← Sayta qayıt</a></article></div>`;
+    app.innerHTML = `<div class="login"><div class="loginArt"><b>İBİ &nbsp; / &nbsp; İdarə paneli</b><svg viewBox="0 0 480 480" aria-hidden="true">${Array.from({ length: 30 }, (_, i) => `<ellipse cx="240" cy="240" rx="209" ry="104" stroke="#c5baff" stroke-opacity=".6" fill="none" transform="rotate(${6 * i} 240 240)"/>`).join("")}<circle cx="240" cy="31" r="7" fill="#c5baff"/></svg><span>© İBİ · Məzmunun idarə edilməsi</span></div><article><h1>Admin girişi</h1><p>Demo rejimi · Sınaq hesabı hazırdır. Real şifrə daxil etmə.</p><form>${field("user", "İstifadəçi adı", "demo")}${field("pass", "Şifrə", "demo", "password")}<button class="primary">Daxil ol →</button><p role="alert"></p></form><a href="./">← Sayta qayıt</a></article></div>`;
+    const password = app.querySelector("[name=pass]");
+    password.parentElement.insertAdjacentHTML(
+      "beforeend",
+      '<button type="button" class="eye" aria-label="Şifrəni göstər" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>',
+    );
+    app.querySelector(".eye").onclick = function () {
+      password.type = password.type === "text" ? "password" : "text";
+      this.setAttribute("aria-pressed", password.type === "text");
+      this.setAttribute(
+        "aria-label",
+        password.type === "text" ? "Şifrəni gizlət" : "Şifrəni göstər",
+      );
+    };
     app.querySelector("form").onsubmit = (ev) => {
       ev.preventDefault();
       const f = ev.target;

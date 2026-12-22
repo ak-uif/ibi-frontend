@@ -158,9 +158,9 @@ const records = {
   ].map(([title, file]) => [title, "", "", "partner-" + file]),
   slides: [
     [
-      "İdeyadan ilk prototipə",
+      "Universitet ideyalarını real startaplara çeviririk",
       "İnkubasiya",
-      "Komandanı qur, ideyanı sına və məhsulunu təqdim et.",
+      "İnkubasiya, mentorluq və prototipləmə ilə ideyanı irəli apar.",
       2,
     ],
     [
@@ -203,12 +203,15 @@ Object.assign(
 const defaults = {
   title: "İdeyanı startapa çevir",
   about:
-    "AzMİU-nun İnnovativ Biznes İnkubatoru tələbələrə ideyalarını yoxlamaq, prototip hazırlamaq və öz startaplarını qurmaq üçün dəstək verir.",
+    "AzMİU İnnovativ Biznes İnkubatoru tələbələrə və universitet komandalarına ideyalarını yoxlamaq, ilk prototiplərini hazırlamaq və mentor dəstəyi ilə layihələrini inkişaf etdirməkdə kömək edir.",
   address: "Ayna Sultanova küç. 11, Bakı",
   roadmap,
-  stats: ["Startaplar", "Mentorlar", "Tədbirlər", "Tərəfdaşlar"].map(
-    (label) => ({ label, value: "—" }),
-  ),
+  stats: [
+    "Dəstəklənən startaplar",
+    "Mentorlar",
+    "İştirakçılar",
+    "Tərəfdaşlar",
+  ].map((label) => ({ label, value: "—" })),
 };
 export const db = (key, fallback) =>
   JSON.parse(localStorage.getItem("ibi:" + key) ?? "null") ?? fallback;
