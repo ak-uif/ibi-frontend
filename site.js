@@ -47,15 +47,23 @@ function block(type) {
   return `<section id="${type}"><h2>${type === "mentors" ? "Mentorlar · Nümunə profillər" : type === "startups" ? "Seçilmiş startaplarımız" : sections[type]}</h2>${cards(list.filter((r) => !r.past).slice(0, ["events", "news"].includes(type) ? 3 : 4), "featured")}${type === "programs" && past.length ? '<div class="past"><h3>Keçmiş proqramlar</h3>' + cards(past.slice(0, 3), "three") + "</div>" : ""}${buttons[type] ? `<a class="primary" href="#list/${type}">${buttons[type]} →</a>` : type === "mentors" ? apply("Mentor kimi qoşul", "mentor") : ""}</section>`;
 }
 function home(s) {
-  const partners = rows("partners").map(
-    (r) =>
-      `<img src="${photo(r.image)}" alt="${e(r.title)}" title="${e(r.title)}">`,
-  );
+  const partners = rows("partners");
+  function logoRow(list, mode) {
+    if (!list.length) return "";
+    const logos = list
+      .map(
+        (r) =>
+          `<img src="${photo(r.image)}" alt="${e(r.title)}" title="${e(r.title)}">`,
+      )
+      .join("");
+    return `<div class="logo-row ${mode}" style="--duration:${Math.max(10, list.length * 3.6)}s"><div>${logos}</div><div aria-hidden="true">${logos}</div></div>`;
+  }
+  const middle = Math.ceil(partners.length / 2);
   return `<div class="intro"><section id="about"><div><small>Haqqımızda</small><h1>${e(s.title)}</h1><p>${e(s.about)}</p><button class="primary" data-stats>Statistikaya bax →</button></div><div><small>Nümunə göstəricilər</small><div class="grid two">${s.stats.map((x) => `<article><strong>${e(x.value)}</strong><b>${e(x.label)}</b><span>${x.value === "—" ? "Təsdiq gözlənilir" : ""}</span></article>`).join("")}</div><p class="note">Rəsmi statistika deyil, rəqəmlər təsdiqlənəndə yenilənəcək.</p></div></section></div>
 <div class="banner"><div class="wrap"><div id="slider"></div><div class="shortcuts">${["programs", "startups", "events", "mentors"].map((key, i) => `<a href="#${key}">${icons[[7, 0, 8, 2][i]]}${nav[key]}</a>`).join("")}</div></div></div><div class="tint">${block("programs")}</div>
 <section id="road"><h2>İnkubasiya yol xəritəsi</h2><div class="steps">${s.roadmap.map((k, i) => `<article>${icons[i]}<strong>0${i + 1}</strong><h3>${e(k)}</h3><p>${descriptions[i]}</p>${i === 3 ? '<span class="elbow">04 → 05</span>' : ""}</article>`).join("")}</div>${apply("İnkubasiyaya müraciət et")}</section>
 <div class="tint">${block("startups")}</div><div class="split">${block("events")}${block("news")}</div><div class="tint">${block("mentors")}</div>
-<section><h2>Tərəfdaş və əməkdaşlarımız</h2><div class="partners">${[partners.slice(0, 4), partners.slice(4)].map((row) => `<div>${row.join("") + row.join("")}</div>`).join("")}</div></section>`;
+<section><h2>Tərəfdaş və əməkdaşlarımız</h2><div class="partners">${logoRow(partners, "wide")}${logoRow(partners.slice(0, middle), "narrow")}${logoRow(partners.slice(middle), "narrow")}</div></section>`;
 }
 const lineIcon = (path) =>
   '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="' +

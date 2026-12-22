@@ -249,24 +249,39 @@ section > .primary,
 .split .primary {
   align-self: start;
 }
-.partners,
-.partners div {
+.logo-row {
   display: flex;
-  gap: 22px;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 5%,
+    black 95%,
+    transparent
+  );
+}
+.logo-row > div {
+  display: flex;
   align-items: center;
   justify-content: space-around;
+  flex: none;
+  min-width: 100%;
+  animation: logo-scroll var(--duration) linear infinite;
 }
-.partners {
-  overflow: hidden;
-}
-.partners img {
-  width: 123px;
-  height: 74px;
+.logo-row img {
+  width: 172px;
+  height: 82px;
+  padding: 8px 22px;
   object-fit: contain;
+  flex: none;
 }
-.partners div:first-child img:nth-child(n + 5),
-.partners div + div img:nth-child(n + 4) {
+.logo-row.narrow {
   display: none;
+}
+@keyframes logo-scroll {
+  to {
+    transform: translateX(-100%);
+  }
 }
 footer {
   text-align: center;
@@ -475,21 +490,16 @@ input[type="checkbox"] {
     grid-template-columns: 1fr;
   }
 
-  .partners {
-    display: block;
+  .logo-row.wide {
+    display: none;
   }
-  .partners div {
-    width: max-content;
-    animation: move 18s linear infinite;
-    gap: 0;
+  .logo-row.narrow {
+    display: flex;
   }
-  .partners div:first-child {
-    animation-direction: reverse;
-  }
-  .partners div img:nth-child(n) {
-    display: block !important;
-    padding: 12px;
+  .logo-row img {
     width: 155px;
+    height: 74px;
+    padding: 12px;
   }
   .links a {
     padding: 0 8px;
@@ -512,11 +522,6 @@ input[type="checkbox"] {
   }
   .admin main {
     padding: 22px;
-  }
-}
-@keyframes move {
-  to {
-    transform: translateX(-50%);
   }
 }
 @media (max-width: 800px) {
@@ -667,14 +672,15 @@ input[type="checkbox"] {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .partners div {
-    animation: none;
+  .logo-row {
+    mask-image: none;
+  }
+  .logo-row > div {
     flex-wrap: wrap;
     width: 100%;
   }
-  .partners div:first-child img:nth-child(n + 5),
-  .partners div + div img:nth-child(n + 4) {
-    display: none !important;
+  .logo-row [aria-hidden] {
+    display: none;
   }
 }
 @font-face {
@@ -1257,4 +1263,3 @@ dialog[open] {
     mask-image: linear-gradient(0deg, transparent, black 45%);
   }
 }
-
