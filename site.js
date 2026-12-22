@@ -180,6 +180,30 @@ function catalog(type, filter, num) {
     `<a class="${page === n ? "primary" : "soft"}" href="#list/${type}/${past ? "past" : "active"}/${n}">${label}</a>`;
   return `<section class="catalog"><a href="#${type}">← Geri</a><h2>${sections[type]}</h2>${type !== "news" ? `<p><a class="${!past ? "primary" : "soft"}" href="#list/${type}">Aktiv</a> <a class="${past ? "primary" : "soft"}" href="#list/${type}/past">Arxiv</a></p>` : ""}${cards(list.slice((page - 1) * 6, page * 6), "three")}<div class="pages">${page > 1 ? pageLink(page - 1, "←") : ""}${Array.from({ length: count }, (_, i) => pageLink(i + 1, i + 1)).join("")}${page < count ? pageLink(page + 1, "→") : ""}</div></section>`;
 }
+function footer(s) {
+  const links = (heading, ids) =>
+    `<div class="footer-links"><h3>${heading}</h3>${ids.map((id) => `<a href="#${id}">${nav[id]}</a>`).join("")}</div>`;
+  const socials = ["Instagram", "LinkedIn", "Facebook"].map((name) => {
+    const href = url(s[name]);
+    return href
+      ? `<a href="${href}" target="_blank" rel="noopener noreferrer">${name}</a>`
+      : e(name);
+  });
+  return `<footer>
+    <div class="wrap footer-content">
+      ${links("İBİ haqqında", ["about", "road", "mentors"])}
+      <div class="footer-contact">
+        <a href="#" aria-label="Ana səhifə">${logo}</a>
+        <h3>İnnovativ Biznes İnkubatoru</h3>
+        <div>${e(s.address)}</div>
+        <div class="footer-email">${s.email ? `<a href="mailto:${e(s.email)}">${e(s.email)}</a>` : "Əlaqə məlumatları təsdiqlənəcək"}</div>
+        <div class="socials">${socials.join(" &nbsp;·&nbsp; ")}</div>
+      </div>
+      ${links("Sürətli keçidlər", ["programs", "startups", "events", "news"])}
+    </div>
+    <div class="copyright">© AzMİU İnnovativ Biznes İnkubatoru</div>
+  </footer>`;
+}
 function render() {
   clearInterval(timer);
   const s = settings(),
@@ -191,7 +215,7 @@ function render() {
     .map(([k, v]) => `<a href="#${k}">${v}</a>`)
     .join(
       "",
-    )}</div>${apply()}</div></nav><main>${listing ? catalog(type, filter, num) : home(s)}</main><footer>${logo}<h3>İnnovativ Biznes İnkubatoru</h3>${e(s.address)}<p>${e(s.email)}</p><small>İBİ · Nümunə məzmun</small></footer>`;
+    )}</div>${apply()}</div></nav><main>${listing ? catalog(type, filter, num) : home(s)}</main>${footer(s)}`;
   if (!listing) {
     reveal.disconnect();
     document

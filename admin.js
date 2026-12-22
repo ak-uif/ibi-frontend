@@ -142,7 +142,7 @@ function render() {
 }
 function config(body) {
   const s = settings();
-  body.innerHTML = `<form class="panel">${field("title", "Başlıq", s.title)}${field("about", "Haqqımızda", s.about, "area")}${field("address", "Ünvan", s.address)}${field("email", "Əlaqə e-poçtu", s.email, "email")}<h3>Yol xəritəsi</h3>${s.roadmap.map((v, i) => field("step" + i, "Mərhələ " + (i + 1), v)).join("")}<h3>Nümunə göstəricilər</h3>${s.stats.map((v, i) => field("stat" + i, v.label, v.value)).join("")}<button class="primary">Yadda saxla</button> <output></output></form>`;
+  body.innerHTML = `<form class="panel">${field("title", "Başlıq", s.title)}${field("about", "Haqqımızda", s.about, "area")}<h3>Əlaqə və sosial şəbəkələr</h3>${field("address", "Ünvan", s.address)}${field("email", "Əlaqə e-poçtu", s.email, "email")}${["Instagram", "LinkedIn", "Facebook"].map((name) => field(name, name + " linki", s[name], "url")).join("")}<h3>Yol xəritəsi</h3>${s.roadmap.map((v, i) => field("step" + i, "Mərhələ " + (i + 1), v)).join("")}<h3>Nümunə göstəricilər</h3>${s.stats.map((v, i) => field("stat" + i, v.label, v.value)).join("")}<button class="primary">Yadda saxla</button> <output></output></form>`;
   body.querySelector("form").onsubmit = (ev) => {
     ev.preventDefault();
     const d = Object.fromEntries(new FormData(ev.target));
